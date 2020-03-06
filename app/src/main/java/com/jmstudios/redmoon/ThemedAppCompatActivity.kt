@@ -6,8 +6,9 @@
 package com.jmstudios.redmoon
 
 import android.os.Bundle
-import androidx.appcompat.app.AppCompatActivity
 import android.view.MenuItem
+import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.Toolbar
 import androidx.preference.PreferenceFragmentCompat
 
 import com.jmstudios.redmoon.R
@@ -22,8 +23,11 @@ abstract class ThemedAppCompatActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setTheme(Config.activeTheme)
+        setTheme(R.style.AppTheme)
         setContentView(R.layout.activity_main)
+
+        val toolbar: Toolbar = findViewById(R.id.toolbar)
+        setSupportActionBar(toolbar)
 
         // Only create and attach a new fragment on the first Activity creation.
         if (savedInstanceState == null) {
@@ -38,7 +42,7 @@ abstract class ThemedAppCompatActivity : AppCompatActivity() {
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
         when (item.itemId) {
             android.R.id.home -> {
-                finish()
+                onBackPressed()
                 return true
             }
 
