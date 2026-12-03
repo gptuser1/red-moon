@@ -189,7 +189,7 @@ class SettingsFragment : PreferenceFragmentCompat() {
             if (Config.darkThemeFlag) {
                 val group = this.view as ViewGroup
                 group.setBackgroundColor(getColor(R.color.snackbar_color_dark_theme))
-                group.findViewById<TextView>(R.id.snackbar_text)
+                group.findViewById<TextView>(com.google.android.material.R.id.snackbar_text)
                         .setTextColor(getColor(R.color.text_color_dark_theme))
             }
         }
