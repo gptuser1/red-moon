@@ -90,7 +90,7 @@ jobs:
           fi
 
           NOTES=$(cat <<'EOF'
-          Red Moon debug build (self-use).
+          Red Moon debug build.
 
           - Built from source with Gradle 8.7 / AGP 8.6.1 / JDK 17
           - Debug variant, package `com.jmstudios.redmoon.debug`
