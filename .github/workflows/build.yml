@@ -2,10 +2,11 @@ name: Build
 
 # 触发策略（自用版）：
 #   1. 手动 workflow_dispatch
-#      - 填 tag：发布到该 tag
-#      - 留空：更新滚动 tag ci-latest
-#   2. push v* tag（如 v4.0.1）自动发布到该 tag
+#      - 填 tag：发布正式版到该 tag
+#      - 留空：更新滚动 tag ci-latest（pre-release 预览版）
+#   2. push v* tag（如 v4.0.1）自动发布正式版到该 tag
 # Tag 优先级：inputs.tag → GITHUB_REF_NAME → ci-latest
+# ci-latest 标为 pre-release；显式 tag / v* 为正式 release
 
 on:
   workflow_dispatch:
@@ -98,10 +99,17 @@ jobs:
           EOF
           )
 
+          # 仅 ci-latest 滚动预览版标为 pre-release；显式 tag / push v* 为正式版
+          if [ "$TAG" = "ci-latest" ]; then
+            PRERELEASE="--prerelease"
+          else
+            PRERELEASE=""
+          fi
+
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$NAME" "$NAME.sha256" --clobber
-            gh release edit "$TAG" --title "$TAG" --notes "$NOTES"
+            gh release edit "$TAG" --title "$TAG" --notes "$NOTES" $PRERELEASE
           else
             gh release create "$TAG" "$NAME" "$NAME.sha256" \
-              --title "$TAG" --notes "$NOTES"
+              --title "$TAG" --notes "$NOTES" $PRERELEASE
           fi
