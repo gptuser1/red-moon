@@ -8,19 +8,24 @@ package com.jmstudios.redmoon.widget
 import android.annotation.TargetApi
 import android.service.quicksettings.Tile
 import android.service.quicksettings.TileService
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
 import com.jmstudios.redmoon.Command
 import com.jmstudios.redmoon.filterIsOn
 import com.jmstudios.redmoon.filterIsOnChanged
 import com.jmstudios.redmoon.EventBus
 
-import org.greenrobot.eventbus.Subscribe
-
 @TargetApi(24)
 class TileReceiver : TileService() {
+    private var listenScope: CoroutineScope? = null
 
     override fun onStartListening() {
-        EventBus.register(this)
+        listenScope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate).also { scope ->
+            EventBus.subscribe<filterIsOnChanged>(scope) { updateState() }
+        }
         updateState()
     }
 
@@ -30,11 +35,8 @@ class TileReceiver : TileService() {
     }
 
     override fun onStopListening() {
-        EventBus.unregister(this)
-    }
-
-    @Subscribe fun onFilterIsOnChanged(event: filterIsOnChanged) {
-        updateState()
+        listenScope?.cancel()
+        listenScope = null
     }
 
     private fun updateState() = qsTile.run {

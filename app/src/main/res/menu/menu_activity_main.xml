@@ -12,12 +12,6 @@
         app:showAsAction="never" />
 
     <item
-        android:id="@+id/menu_show_intro"
-        android:title="@string/menu_show_intro"
-        app:showAsAction="never"
-        android:icon="@drawable/ic_help_white_24dp"/>
-
-    <item
         android:id="@+id/menu_settings"
         android:title="@string/menu_settings"
         app:showAsAction="never" />

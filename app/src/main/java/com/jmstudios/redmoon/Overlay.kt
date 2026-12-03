@@ -39,8 +39,6 @@ import com.jmstudios.redmoon.receiver.OrientationChangeReceiver
 
 import kotlin.properties.Delegates
 
-import org.greenrobot.eventbus.Subscribe
-
 class Overlay(context: Context) : View(context), Filter,
         OrientationChangeReceiver.OnOrientationChangeListener {
 
@@ -76,26 +74,20 @@ class Overlay(context: Context) : View(context), Filter,
         mWindowManager.addView(this, mLayoutParams)
         mBrightnessManager.brightnessLowered = profile.lowerBrightness
         mOrientationReceiver.register()
-        EventBus.register(this)
     }
 
     private fun hide() {
         mBrightnessManager.brightnessLowered = false
         mWindowManager.removeView(this)
         mOrientationReceiver.unregister()
-        EventBus.unregister(this)
     }
 
     private fun update() {
         invalidate() // Forces call to onDraw
-        if (Config.buttonBacklightFlag == "dim") {
-            reLayout()
-        }
         mBrightnessManager.brightnessLowered = profile.lowerBrightness
     }
 
     val mLayoutParams = WindowManager.LayoutParams().apply {
-        buttonBrightness = Config.buttonBacklightLevel
         // TODO: why is cutout always null?
         // if(atLeastAPI(Build.VERSION_CODES.P)) {
         //     val cutout = WindowInsets.Builder().build().displayCutout
@@ -135,10 +127,6 @@ class Overlay(context: Context) : View(context), Filter,
     override fun onDraw(canvas: Canvas) = canvas.drawColor(profile.filterColor)
 
     override fun onOrientationChanged() {
-        reLayout()
-    }
-
-    @Subscribe fun onButtonBacklightChanged(event: buttonBacklightChanged) {
         reLayout()
     }
 

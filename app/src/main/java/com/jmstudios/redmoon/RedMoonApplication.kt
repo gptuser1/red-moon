@@ -9,9 +9,7 @@ import android.app.Application
 import android.content.Context
 import android.content.SharedPreferences
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.preference.PreferenceManager
 import com.jmstudios.redmoon.helper.Logger
-import com.jmstudios.redmoon.receiver.ScheduleReceiver
 import org.json.JSONObject
 
 class RedMoonApplication: Application() {
@@ -34,17 +32,10 @@ class RedMoonApplication: Application() {
         } -1 -> { // fresh install
             ProfilesModel.restoreDefaultProfiles()
             upgradeFrom(BuildConfig.VERSION_CODE)
-        } in 0..25 -> {
-            upgradeToggleModePreferences()
-            upgradeFrom(26)
-        } in 26..29 -> {
+        } in 0..29 -> {
             upgradeProfilesFrom(version)
             upgradeFrom(30)
-        } in 30..33 -> {
-            ScheduleReceiver.rescheduleOnCommand()
-            ScheduleReceiver.rescheduleOffCommand()
-            upgradeFrom(34)
-        } in 34..36 -> {
+        } in 30..36 -> {
             upgradeFrom(37)
         } else -> {
             Log.e("Didn't catch upgrades from version $version")
@@ -91,18 +82,6 @@ class RedMoonApplication: Application() {
             }
         }.apply()
         ProfilesModel.restoreDefaultProfiles()
-    }
-
-    private fun upgradeToggleModePreferences() {
-        val sharedPrefs = PreferenceManager.getDefaultSharedPreferences(this)
-        val scheduleKey = "pref_key_automatic_filter"
-        val toggleMode: String = sharedPrefs.getString(scheduleKey, "manual") ?: "manual"
-        sharedPrefs.edit().run {
-            remove(scheduleKey)
-            putBoolean(scheduleKey, toggleMode != "manual")
-            putBoolean("pref_key_use_location", toggleMode == "sun")
-            apply()
-        }
     }
 
     companion object : Logger() {

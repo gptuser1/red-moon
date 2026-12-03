@@ -25,6 +25,7 @@
 package com.jmstudios.redmoon.fragment
 
 import android.os.Bundle
+import androidx.lifecycle.lifecycleScope
 import androidx.preference.TwoStatePreference
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.Preference
@@ -37,8 +38,6 @@ import com.jmstudios.redmoon.pref
 import com.jmstudios.redmoon.preference.SeekBarPreference
 import com.jmstudios.redmoon.Profile
 import com.jmstudios.redmoon.R
-
-import org.greenrobot.eventbus.Subscribe
 
 class FilterFragment : PreferenceFragmentCompat() {
     //private var hasShownWarningToast = false
@@ -74,27 +73,16 @@ class FilterFragment : PreferenceFragmentCompat() {
                 }
     }
 
-    override fun onStart() {
-        Log.i("onStart")
-        super.onStart()
-        EventBus.register(profileSelectorPref)
-        EventBus.register(this)
-    }
-
-    override fun onStop() {
-        EventBus.unregister(this)
-        EventBus.unregister(profileSelectorPref)
-        super.onStop()
-    }
-
-    //region presenter
-    @Subscribe fun onProfileChanged(profile: Profile) {
-        profile.run {
-            colorPref.setProgress(color)
-            intensityPref.setProgress(intensity)
-            dimLevelPref.setProgress(dimLevel)
-            lowerBrightnessPref.isChecked = lowerBrightness
+    override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        EventBus.subscribeSticky<Profile>(viewLifecycleOwner.lifecycleScope) { profile ->
+            profile.run {
+                colorPref.setProgress(color)
+                intensityPref.setProgress(intensity)
+                dimLevelPref.setProgress(dimLevel)
+                lowerBrightnessPref.isChecked = lowerBrightness
+            }
         }
     }
-    //endregion
+
 }

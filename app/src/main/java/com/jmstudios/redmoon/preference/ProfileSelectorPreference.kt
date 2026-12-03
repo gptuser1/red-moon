@@ -18,7 +18,12 @@ import android.widget.EditText
 import android.widget.Spinner
 import androidx.preference.Preference
 import androidx.preference.PreferenceViewHolder
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancel
 
+import com.jmstudios.redmoon.EventBus
 import com.jmstudios.redmoon.R
 import com.jmstudios.redmoon.activeProfile
 import com.jmstudios.redmoon.getString
@@ -30,14 +35,13 @@ import com.jmstudios.redmoon.ProfilesModel
 import com.jmstudios.redmoon.ProfilesModel.isSaved
 import com.jmstudios.redmoon.profilesUpdated
 
-import org.greenrobot.eventbus.Subscribe
-
 class ProfileSelectorPreference(ctx: Context, attrs: AttributeSet) : Preference(ctx, attrs),
                                                                      OnItemSelectedListener {
     private lateinit var mProfileSpinner: Spinner
     private lateinit var mProfileActionButton: Button
     private lateinit var mArrayAdapter: ArrayAdapter<CharSequence>
     private var customShown: Boolean = false
+    private var boundScope: CoroutineScope? = null
 
     init {
         layoutResource = R.layout.preference_profile_selector
@@ -48,7 +52,19 @@ class ProfileSelectorPreference(ctx: Context, attrs: AttributeSet) : Preference(
         mProfileSpinner = holder.findViewById(R.id.profile_spinner) as Spinner
         mProfileActionButton = holder.findViewById(R.id.profile_action_button) as Button
 
+        boundScope?.cancel()
+        boundScope = CoroutineScope(SupervisorJob() + Dispatchers.Main).also { scope ->
+            EventBus.subscribeSticky<Profile>(scope) { updateLayout() }
+            EventBus.subscribe<profilesUpdated>(scope) { initLayout() }
+        }
+
         initLayout()
+    }
+
+    override fun onDetached() {
+        boundScope?.cancel()
+        boundScope = null
+        super.onDetached()
     }
 
     private fun initLayout() {
@@ -145,14 +161,6 @@ class ProfileSelectorPreference(ctx: Context, attrs: AttributeSet) : Preference(
 
     override fun onNothingSelected(parent: AdapterView<*>) { }
     //endregion
-
-    @Subscribe fun onProfileChanged(profile: Profile) {
-        updateLayout()
-    }
-
-    @Subscribe fun onProfilesChanged(event: profilesUpdated) {
-        initLayout()
-    }
 
     companion object : Logger()
 }

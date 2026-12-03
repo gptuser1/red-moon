@@ -7,8 +7,8 @@ package com.jmstudios.redmoon.activity
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 
+import com.jmstudios.redmoon.databinding.ActivitySettingsBinding
 import com.jmstudios.redmoon.helper.Logger
 import com.jmstudios.redmoon.R
 import com.jmstudios.redmoon.fragment.SettingsFragment
@@ -17,10 +17,10 @@ import com.jmstudios.redmoon.helper.Permission
 class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_settings)
+        val binding = ActivitySettingsBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val toolbar: Toolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar)
+        setSupportActionBar(binding.toolbar)
         supportActionBar?.setDisplayShowHomeEnabled(true)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 

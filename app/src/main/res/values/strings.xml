@@ -28,17 +28,12 @@
 
     <!-- Activities -->
     <string name="activity_main">Red Moon</string>
-    <string name="activity_shortcut">Red Moon Toggle</string>
-    <string name="activity_intro">Intro</string>
     <string name="activity_settings">Settings</string>
     <string name="activity_about">About Red Moon</string>
-    <string name="activity_secure_suspend">Pause in excluded apps</string>
-    <string name="activity_schedule">Schedule</string>
     <string name="activity_timer">Timer</string>
 
     <!-- Menu Items -->
     <string name="menu_restore_default_filters">Restore default filters</string>
-    <string name="menu_show_intro">Replay intro</string>
     <string name="menu_settings">Settings</string>
     <string name="menu_about">About</string>
 
@@ -53,16 +48,10 @@
     <string name="notification_action_turn_on">Turn on</string>
     <string name="notification_action_turn_off">Turn off</string>
     <string name="notification_action_stop">Stop</string>
-    <string name="notification_action_whitelist_add">Exclude app</string>
-    <string name="notification_action_whitelist_remove">Filter app</string>
     <string name="notification_action_next_filter">Next filter</string>
-    <string name="toast_root_unavailable">Red Moon: Root unavailable. Disabling root mode.</string>
-
-    <!-- Preferences -->
+<!-- Preferences -->
     <string name="pref_category_filter">Filter</string>
     <string name="pref_category_other">Other</string>
-    <string name="pref_category_button_backlight_disclaimer">No effect on some devices</string>
-    <string name="pref_category_schedule">Schedule</string>
 
     <string name="pref_title_dim_level">Darkness</string>
     <string name="pref_title_intensity">Opacity</string>
@@ -70,29 +59,10 @@
     <string name="pref_title_lower_brightness">Lower system brightness</string>
 
     <string name="pref_title_time_toggle">Timer</string>
-    <string name="pref_title_schedule">Run as scheduled</string>
     <!-- Start and stop times will be substituted for %on and %off -->
-    <string name="pref_summary_schedule_sun" formatted="false">Sunset (%on) to sunrise (%off)</string>
     <!-- Start and stop times will be substituted for %on and %off -->
-    <string name="pref_summary_schedule_custom" formatted="false">Custom (%on to %off)</string>
-    <string name="pref_summary_schedule_none">None</string>
-    <string name="pref_title_secure_suspend">Pause in excluded apps</string>
-    <string name="pref_title_button_backlight">Hardware button backlight</string>
 
-    <string name="pref_title_start_time">Start time</string>
-    <string name="pref_value_start_time_sunset">Sunset</string>
-    <string name="pref_summary_start_time_sunset">Sunset (%s)</string>
-    <string name="pref_title_stop_time">Stop time</string>
-    <string name="pref_value_stop_time_sunrise">Sunrise</string>
-    <string name="pref_summary_stop_time_sunrise">Sunrise (%s)</string>
-    <string name="pref_title_use_location">Sunset to sunrise</string>
-    <string name="pref_summary_use_location">Based on your location</string>
-    <string name="pref_title_location">Location</string>
     <string name="pref_title_dark_theme">Dark theme</string>
-    <string name="pref_title_use_root">Root mode</string>
-    <string name="pref_summary_use_root">Higher quality filter, especially with dark backgrounds. Requires device rooted with Magisk.</string>
-
-    <string name="pref_summary_secure_suspend">When this feature is enabled, Red Moon will automatically pause when certain apps are open. By default, this includes apps that won\'t work when Red Moon is running*, like installing apks. You can change this behavior for the current screen of the current app from the notification. For example, you might want to add color-sensitive apps, like the camera.\n\nThis feature may slightly lower the battery life of your device.\n\n*Some apps are secured against overlays to protect themselves from interference, like tricking you into installing an app you don\'t want. They won\'t respond to touches when Red Moon is on, since it works by drawing a transparent red layer over the screen.</string>
 
     <!-- Short strings; might be used in multiple places -->
     <string name="button_add_filter">Add</string>
@@ -101,9 +71,6 @@
     <string name="text_switch_on">On</string>
     <string name="text_switch_off">Off</string>
 
-    <string name="location_not_set">Location not set</string>
-    <string name="latitude_short">Lat</string>
-    <string name="longitude_short">Long</string>
 
     <!-- About subscreen -->
     <string name="pref_title_version">Version</string>
@@ -125,9 +92,6 @@
     <string name="toast_warning_secured">Some features of this app might not work while Red Moon is running.</string>
 
     <!-- Snackbar -->
-    <string name="snackbar_warning_no_location">Enable location services to update location</string>
-    <string name="snackbar_searching_location">Searching for location</string>
-    <string name="snackbar_location_updated">Found location!</string>
     <string name="help_snackbar_text">Press the switch to enable Red Moon</string>
 
     <!-- Dialog -->
@@ -141,32 +105,16 @@
     <string name="dialog_title_permission_write_settings">Modifying system settings</string>
     <string name="dialog_message_permission_write_settings">Permit modifying system settings in the next screen to allow Red Moon to change your brightness level.</string>
 
-    <string name="dialog_title_permission_usage_stats">Usage access</string>
-    <string name="dialog_message_permission_usage_stats">Permit usage access in the next screen to allow Red Moon to pause in secured apps.\n\nRed Moon will use this data only to determine whether you are using an app which will not work when Red Moon is on.</string>
 
     <string name="dialog_button_ok">OK</string>
     <string name="dialog_button_cancel">Cancel</string>
 
     <!-- Shortcuts -->
-    <string name="shortcut_title_toggle">Toggle Red Moon</string>
 
     <!-- Intro -->
-    <string name="slide_title_welcome">Welcome!</string>
-    <string name="slide_text_welcome">Welcome to Red Moon!</string>
 
-    <string name="slide_title_protect_eyes">Protecting your eyes</string>
-    <string name="slide_text_protect_eyes">At night, when looking at your
-        phone hurts your eyes, you can use Red Moon to dim your screen.</string>
 
-    <string name="slide_title_improve_sleep">Improving your sleep</string>
-    <string name="slide_text_improve_sleep">Blue light suppresses the
-        production of Melatonin, a hormone that helps you fall asleep at
-        night. Red Moon removes the blue light from your screen, ensuring
-        you can fall asleep easily.</string>
 
-    <string name="slide_title_get_started">Get started!</string>
-    <string name="slide_text_get_started">Turn Red Moon on and off with the switch
-        in the top right corner.</string>
 
     <!-- Profiles -->
     <string name="filter_name_custom">Custom</string>
@@ -174,10 +122,6 @@
     <string name="filter_name_bed_reading">Reading</string>
     <string name="filter_name_dim_only">Dim only</string>
 
-    <!-- button_backlight_entries -->
-    <string name="pref_entry_button_backlight_system">System managed</string>
-    <string name="pref_entry_button_backlight_filter_dim_level">Use filter dim level</string>
-    <string name="pref_entry_button_backlight_turn_off">Turn off</string>
 
     <!-- Currently unused -->
     <string name="action_next_profile">Next profile</string>
@@ -185,8 +129,6 @@
     <string name="add_new_profile_edit_hint">Profile name</string>
     <string name="remove_profile_dialog_title">Delete this profile?</string>
     <string name="pref_title_appearance">Profile</string>
-    <string name="searching_location">Searching for location</string>
-    <string name="toast_warning_no_location">Enable location services to update location</string>
     <string name="set_dialog">Set</string>
     <string name="time_toggle_title">Automatic toggle</string>
     <string name="pref_title_startup">Startup</string>

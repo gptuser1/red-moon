@@ -1,40 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?><!--
- * Copyright (c) 2016  Marien Raat <marienraat@riseup.net>
- * Copyright (c) 2017  Stephen Michel <s@smichel.me>
- *
- *  This file is free software: you may copy, redistribute and/or modify it
- *  under the terms of the GNU General Public License as published by the Free
- *  Software Foundation, either version 3 of the License, or (at your option)
- *  any later version.
- *
- *  This file is distributed in the hope that it will be useful, but WITHOUT ANY
- *  WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- *  FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more
- *  details.
- *
- *  You should have received a copy of the GNU General Public License along with
- *  this program.  If not, see <http://www.gnu.org/licenses/>.
- *
- * This file incorporates work covered by the following copyright and
- * permission notice:
- *
- *     Copyright (c) 2015 Chris Nguyen
- *     Copyright (c) 2016 Zoraver <https://github.com/Zoraver>
- *
- *     Permission to use, copy, modify, and/or distribute this software
- *     for any purpose with or without fee is hereby granted, provided
- *     that the above copyright notice and this permission notice appear
- *     in all copies.
- *
- *     THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL
- *     WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED
- *     WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE
- *     AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR
- *     CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS
- *     OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT,
- *     NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN
- *     CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
- -->
+ * Copyright (c) 2016  Stephen Michel <s@smichel.me>
+ * SPDX-License-Identifier: GPL-3.0+
+-->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     package="com.jmstudios.redmoon">
@@ -43,13 +10,6 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission
         android:name="android.permission.WRITE_SETTINGS"
-        tools:ignore="ProtectedPermissions" />
-    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
-    <uses-permission android:name="android.permission.GET_TASKS" />
-    <uses-permission
-        android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
@@ -60,11 +20,6 @@
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/LaunchScreenTheme">
-
-        <activity
-            android:name="com.jmstudios.redmoon.Intro"
-            android:label="@string/activity_intro"
-            android:theme="@style/AppThemeIntro" />
 
         <activity
             android:name="com.jmstudios.redmoon.activity.MainActivity"
@@ -86,33 +41,14 @@
         <activity
             android:name=".activity.SettingsActivity"
             android:label="@string/activity_settings"
-            android:theme="@style/AppTheme">
-            <!-- When we bump minsdk<=17, replace meta-data (here and below) with: -->
-            <!-- android:parentActivityName=".MainActivity" -->
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value=".activity.MainActivity" />
-        </activity>
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".activity.AboutActivity"
             android:label="@string/activity_about"
-            android:theme="@style/AppTheme">
-            <meta-data
-                android:name="android.support.PARENT_ACTIVITY"
-                android:value=".activity.MainActivity" />
-        </activity>
-
-        <activity
-            android:name=".widget.ShortcutCreationActivity"
-            android:label="@string/activity_shortcut"
-            android:theme="@style/TransparentTheme"
-            android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.CREATE_SHORTCUT" />
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
+            android:theme="@style/AppTheme"
+            android:parentActivityName=".MainActivity" />
 
         <receiver android:name="com.jmstudios.redmoon.receiver.BootReceiver" android:exported="true">
             <intent-filter>
@@ -121,26 +57,8 @@
             </intent-filter>
         </receiver>
 
-        <receiver android:name="com.jmstudios.redmoon.receiver.TimeZoneChangeReceiver" android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
-            </intent-filter>
-        </receiver>
-
-        <receiver android:name="com.jmstudios.redmoon.widget.SwitchAppWidgetProvider" android:exported="true">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/switch_appwidget_info" />
-        </receiver>
-
-        <receiver android:name=".receiver.ScheduleReceiver" />
         <receiver android:name=".receiver.NextProfileCommandReceiver" />
-        <receiver android:name=".receiver.WhitelistChangeReceiver" />
 
-        <service android:name=".service.LocationUpdateService" />
         <service android:name=".service.FilterService" />
 
         <service
@@ -164,7 +82,6 @@
             </intent-filter>
             <meta-data android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_service_config" />
-
         </service>
     </application>
 </manifest>

@@ -31,10 +31,7 @@ import androidx.preference.Preference
 import androidx.core.content.ContextCompat
 import androidx.preference.PreferenceFragmentCompat
 
-import com.jmstudios.redmoon.helper.KLog
 import com.jmstudios.redmoon.helper.KLogging
-
-import java.util.Calendar
 
 import kotlin.reflect.KClass
 
@@ -65,38 +62,6 @@ var filterIsOn: Boolean = false
 fun isAccessibilityServiceOn(context: Context?): Boolean {
     val prefString = Settings.Secure.getString(context?.contentResolver, Settings.Secure.ENABLED_ACCESSIBILITY_SERVICES)
     return prefString != null && prefString.contains("com.jmstudios.redmoon.service.AccessibilityFilterService")
-}
-
-fun inActivePeriod(Log: KLog? = null): Boolean {
-    val now = Calendar.getInstance()
-
-    val onTime = Config.scheduledStartTime
-    val onHour = onTime.substringBefore(':').toInt()
-    val onMinute = onTime.substringAfter(':').toInt()
-    val on = Calendar.getInstance().apply {
-        set(Calendar.HOUR_OF_DAY, onHour)
-        set(Calendar.MINUTE, onMinute)
-        if (after(now)) {
-            add(Calendar.DATE, -1)
-        }
-    }
-
-    val offTime = Config.scheduledStopTime
-    val offHour = offTime.substringBefore(':').toInt()
-    val offMinute = offTime.substringAfter(':').toInt()
-    val off = Calendar.getInstance().apply {
-        set(Calendar.HOUR_OF_DAY, offHour)
-        set(Calendar.MINUTE, offMinute)
-        while (before(on)) {
-            add(Calendar.DATE, 1)
-        }
-    }
-
-    Log?.d("Start: $onTime, stop: $offTime")
-    Log?.d("On DAY_OF_MONTH: ${on.get(Calendar.DAY_OF_MONTH)}")
-    Log?.d("Off DAY_OF_MONTH: ${off.get(Calendar.DAY_OF_MONTH)}")
-
-    return now.after(on) && now.before(off)
 }
 
 fun getString(resId: Int): String = appContext.getString(resId)

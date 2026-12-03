@@ -8,10 +8,10 @@ package com.jmstudios.redmoon.activity
 import android.os.Bundle
 import android.view.MenuItem
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.widget.Toolbar
 import androidx.preference.PreferenceFragmentCompat
 
 import com.jmstudios.redmoon.R
+import com.jmstudios.redmoon.databinding.ActivityFragmentContainerBinding
 
 import com.jmstudios.redmoon.helper.Logger
 import com.jmstudios.redmoon.helper.Permission
@@ -21,13 +21,15 @@ abstract class ThemedAppCompatActivity : AppCompatActivity() {
     protected abstract val fragment: PreferenceFragmentCompat
     protected abstract val tag: String
 
+    protected lateinit var binding: ActivityFragmentContainerBinding
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setTheme(R.style.AppTheme)
-        setContentView(R.layout.activity_fragment_container)
+        binding = ActivityFragmentContainerBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
-        val toolbar: Toolbar = findViewById(R.id.toolbar)
-        setSupportActionBar(toolbar)
+        setSupportActionBar(binding.toolbar)
 
         // Only create and attach a new fragment on the first Activity creation.
         if (savedInstanceState == null) {
