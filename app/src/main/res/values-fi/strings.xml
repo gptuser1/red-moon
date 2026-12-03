@@ -67,7 +67,6 @@
     <string name="button_remove_filter">Poista</string>
     <string name="app_name">RedMoonfox</string>
     <string name="pref_title_turn_on">Ota käyttöön kello</string>
-    <string name="activity_main">Red Moon</string>
     <string name="add_new_profile_edit_hint">Profiilin nimi</string>
     <string name="pref_title_email_developer">Lähetä sähköposti kehittäjille</string>
     <string name="dialog_button_cancel">Peruuta</string>

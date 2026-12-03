@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RedMoonfox</string>
-    <string name="activity_main">Red Moon</string>
     <string name="notification_status_paused">Pausado</string>
     <string name="notification_action_resume">Retomar</string>
     <string name="notification_action_pause">Pausar</string>

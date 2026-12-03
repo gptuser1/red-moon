@@ -67,7 +67,6 @@
     <string name="button_remove_filter">Delete</string>
     <string name="app_name">RedMoonfox</string>
     <string name="pref_title_turn_on">Turn on at</string>
-    <string name="activity_main">Red Moon</string>
     <string name="add_new_profile_edit_hint">Profile name</string>
     <string name="pref_title_email_developer">E-mail the developers</string>
     <string name="dialog_button_cancel">Cancel</string>

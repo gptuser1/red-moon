@@ -28,7 +28,6 @@
     <string name="dialog_title_remove_filter">このフィルターを削除しますか?</string>
     <string name="dialog_button_ok">OK</string>
     <string name="dialog_button_cancel">キャンセル</string>
-    <string name="activity_main">Red Moon</string>
     <string name="filter_name_custom">カスタム</string>
     <string name="filter_name_default">デフォルト</string>
     <string name="filter_name_bed_reading">読書</string>

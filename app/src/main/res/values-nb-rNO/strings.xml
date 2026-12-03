@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RødMånefox</string>
-    <string name="activity_main">Rød Måne</string>
     <string name="notification_status_paused">Satt på pause</string>
     <string name="pref_category_filter">Filter</string>
     <string name="activity_timer">Filtreringstider</string>

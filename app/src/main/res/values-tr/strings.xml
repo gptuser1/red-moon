@@ -25,7 +25,6 @@
 --><resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name">RedMoonfox</string>
     <!-- Activities -->
-    <string name="activity_main">Red Moon</string>
     <string name="activity_about">Red Moon Hakkında</string>
     <string name="activity_timer">Zamanlayıcı</string>
     <!-- Menu Items -->

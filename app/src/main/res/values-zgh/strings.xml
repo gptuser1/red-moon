@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">ⵜⴰⵣⵉⵔⵉⵜⴰⵣⴳⴳⵯⴰⵖⵜfox</string>
-    <string name="activity_main">ⵜⴰⵣⵉⵔⵉ ⵜⴰⵣⴳⴳⵯⴰⵖⵜ</string>
     <string name="activity_settings">ⵜⵉⵙⵖⴰⵍ</string>
     <string name="activity_about">ⵅⴼ ⵜⵣⵉⵔⵉ ⵜⴰⵣⴳⴳⵯⴰⵖⵜ</string>
     <string name="menu_settings">ⵜⵉⵙⵖⴰⵍ</string>

@@ -6,7 +6,6 @@
 --><resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App Name and Activity Labels -->
     <string name="app_name">ردمونfox</string>
-    <string name="activity_main">رد مون</string>
     <!-- Notification -->
     <string name="notification_status_paused">مکث شده</string>
     <!-- Preference -->

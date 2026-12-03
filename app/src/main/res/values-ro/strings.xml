@@ -1,7 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources><string name="app_name">RedMoonfox</string>
 
-    <string name="activity_main">Red Moon</string>
     <string name="activity_about">Despre Red Moon</string>
     <string name="activity_timer">Temporizator</string>
 

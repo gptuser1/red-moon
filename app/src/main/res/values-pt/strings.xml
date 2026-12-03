@@ -4,7 +4,6 @@
     <string name="activity_about">Sobre o Red Moon</string>
     <string name="filter_name_dim_only">Apenas escurecer</string>
     <string name="pref_title_version">Versão</string>
-    <string name="activity_main">Red Moon</string>
     <string name="pref_title_integration">Integração com outras aplicações</string>
     <string name="pref_summary_integration">Algumas aplicações, como o LibreTasks ou o Tasker, permitem que automatize tarefas ao ocorrerem certos eventos. O Red Moon envia uma notificação pública quando liga e desliga, para que essas aplicações possam responder. Se não usa ou desenvolve nenhuma dessas aplicações, pode ignorar o próximo parágrafo.
 \n

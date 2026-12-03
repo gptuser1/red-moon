@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RedMoonfox</string>
-    <string name="activity_main">紅月</string>
     <string name="notification_status_paused">已暫停</string>
     <string name="pref_category_other">其他</string>
     <string name="button_remove_filter">刪除</string>

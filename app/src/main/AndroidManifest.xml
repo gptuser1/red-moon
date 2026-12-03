@@ -23,7 +23,6 @@
 
         <activity
             android:name="com.jmstudios.redmoon.activity.MainActivity"
-            android:label="@string/activity_main"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />

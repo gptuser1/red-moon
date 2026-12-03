@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RedMoonfox</string>
-    <string name="activity_main">Red Moon</string>
     <string name="activity_about">A Red Moon névjegye</string>
     <string name="activity_timer">Időzítő</string>
     <string name="menu_dark_theme">Sötét téma</string>

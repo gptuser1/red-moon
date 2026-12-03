@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="activity_main">ചുവന്ന ചന്ദ്രൻ</string>
     <string name="activity_settings">ക്രമീകരണങ്ങൾ</string>
     <string name="notification_status_paused">താൽക്കാലികമായി നിർത്തി</string>
     <string name="notification_action_resume">പുനരാരംഭിക്കുക</string>

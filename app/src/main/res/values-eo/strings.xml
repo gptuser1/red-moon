@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">RuĝaLunofox</string>
-    <string name="activity_main">Ruĝa Luno</string>
     <string name="activity_about">Pri Ruĝa Luno</string>
     <string name="activity_timer">Tempumilo</string>
     <string name="menu_dark_theme">Malhela etoso</string>

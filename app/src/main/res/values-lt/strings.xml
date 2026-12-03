@@ -67,7 +67,6 @@
     <string name="time_toggle_options_array_0">Niekada</string>
     <string name="time_toggle_options_array_1">Automatinis (saulė)</string>
     <string name="time_toggle_options_array_2">Automatinis (pasirinktinis)</string>
-    <string name="activity_main">Red Moon</string>
     <!-- Currently unused -->
     <string name="add_new_profile_dialog_title">Įvesti profilio pavadinimą</string>
     <string name="add_new_profile_edit_hint">Profilio pavadinimas</string>

@@ -36,7 +36,6 @@
     <string name="activity_timer">Minitri</string>
     <string name="activity_about">Sou Red Moon</string>
     <string name="activity_settings">Paramèt</string>
-    <string name="activity_main">Red Moon</string>
     <string name="app_name">RedMoonfox</string>
     <string name="pref_title_integration">Entegrasyon ak lòt aplikasyon</string>
 </resources>

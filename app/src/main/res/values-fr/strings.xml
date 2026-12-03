@@ -30,7 +30,6 @@
     <string name="dialog_button_cancel">Annuler</string>
     <string name="menu_about">À propos</string>
     <string name="activity_about">À propos de Red Moon</string>
-    <string name="activity_main">Red Moon</string>
     <string name="filter_name_custom">Personnalisé</string>
     <string name="filter_name_default">Par défaut</string>
     <string name="filter_name_bed_reading">Lecture</string>

@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">செந்நிலவுfox</string>
-    <string name="activity_main">செந்நிலவு</string>
     <string name="activity_about">செந்நிலவு பற்றி</string>
     <string name="menu_about">பற்றி</string>
     <string name="dialog_title_add_filter">சலிப்பான் பெயரை உள்ளிடவும்</string>
