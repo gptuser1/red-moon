@@ -23,7 +23,7 @@
  *     CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
  --><resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- App Name and Activity Labels -->
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <!-- Notification -->
     <string name="notification_status_paused">Pristabdyta</string>
     <!-- Preference -->

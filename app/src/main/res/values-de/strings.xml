@@ -41,7 +41,7 @@
     <string name="time_toggle_options_array_1">Sonnenstand</string>
     <string name="time_toggle_options_array_2">Benutzerdefinierte Zeiten</string>
     <string name="pref_category_other">Weitere</string>
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <string name="activity_main">Red Moon</string>
     <string name="help_snackbar_text">Den Schalter antippen, um Red Moon zu aktivieren</string>
     <string name="notification_action_resume">Fortsetzen</string>

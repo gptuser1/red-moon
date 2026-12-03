@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Röd Måne</string>
+    <string name="app_name">RödMånefox</string>
     <string name="activity_main">Röd Måne</string>
     <string name="activity_about">Om Röd Måne</string>
     <string name="menu_dark_theme">Mörkt tema</string>

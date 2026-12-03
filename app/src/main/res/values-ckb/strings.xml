@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">مانگی سوور</string>
+    <string name="app_name">مانگیسوورfox</string>
     <string name="activity_main">مانگی سوور</string>
     <string name="notification_status_paused">ڕاگیراو</string>
     <string name="notification_action_resume"/>

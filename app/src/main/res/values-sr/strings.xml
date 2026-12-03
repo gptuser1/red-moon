@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Црвени месец</string>
+    <string name="app_name">Црвенимесецfox</string>
     <string name="activity_main">Црвени месец</string>
     <string name="notification_status_paused">Паузиран</string>
     <string name="notification_action_resume">Настави</string>

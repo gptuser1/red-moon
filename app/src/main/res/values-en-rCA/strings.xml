@@ -65,7 +65,7 @@
     <string name="dialog_title_permission_overlay">Drawing over other apps</string>
     <string name="filter_name_bed_reading">Reading</string>
     <string name="button_remove_filter">Delete</string>
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <string name="pref_title_turn_on">Turn on at</string>
     <string name="activity_main">Red Moon</string>
     <string name="add_new_profile_edit_hint">Profile name</string>

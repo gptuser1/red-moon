@@ -38,7 +38,7 @@
     <string name="add_new_profile_edit_hint">Nome do perfil</string>
     <string name="pref_category_filter">Filtro</string>
     <string name="time_toggle_options_array_0">Manual</string>
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <string name="notification_status_paused_with_info">Pausado. Limpe a notificação para parar.</string>
     <string name="dialog_title_permission_write_settings">Alterar as configurações do sistema</string>
     <string name="time_toggle_options_array_1">Automático (sol)</string>

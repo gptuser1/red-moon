@@ -24,7 +24,7 @@
  *     CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
 
     <!-- Activities -->
     <string name="activity_main">Red Moon</string>

@@ -65,7 +65,7 @@
     <string name="dialog_title_permission_overlay">Superposition sur d\'autres applications</string>
     <string name="filter_name_bed_reading">Lecture</string>
     <string name="button_remove_filter">Supprimer</string>
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <string name="pref_title_turn_on">Reprendre à</string>
     <string name="activity_main">Red Moon</string>
     <string name="add_new_profile_edit_hint">Nom du profil</string>

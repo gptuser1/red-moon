@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
     <string name="pref_category_filter">المُرشح</string>
-    <string name="app_name">القمر الأحمر</string>
+    <string name="app_name">القمرالأحمرfox</string>
     <string name="notification_status_paused">مُوقف</string>
     <string name="notification_action_resume">إستئناف</string>
     <string name="notification_action_pause">إيقاف</string>

@@ -9,7 +9,7 @@
     <string name="notification_status_running">실행 중. APK를 설치하려면 끄세요</string>
     <string name="notification_status_running_no_warning">실행 중</string>
     <string name="activity_main">Red Moon</string>
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <string name="activity_about">Red Moon에 대해서</string>
     <string name="pref_category_other">기타</string>
     <string name="pref_title_dim_level">어두운 정도</string>

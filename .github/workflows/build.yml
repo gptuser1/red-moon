@@ -55,13 +55,11 @@ jobs:
 
       - name: Collect artifact
         id: artifact
-        env:
-          SHA: ${{ github.sha }}
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/debug/app-debug.apk"
           test -f "$APK"
-          NAME="redmoon-4.0.0-39-${SHA:0:7}.apk"
+          NAME="redmoon-4.0.0-39.apk"
           cp "$APK" "$NAME"
           sha256sum "$NAME" > "$NAME.sha256"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"

@@ -65,7 +65,7 @@
     <string name="dialog_title_permission_overlay">Piirrä muihin sovelluksiin</string>
     <string name="filter_name_bed_reading">Lukeminen</string>
     <string name="button_remove_filter">Poista</string>
-    <string name="app_name">Red Moon</string>
+    <string name="app_name">RedMoonfox</string>
     <string name="pref_title_turn_on">Ota käyttöön kello</string>
     <string name="activity_main">Red Moon</string>
     <string name="add_new_profile_edit_hint">Profiilin nimi</string>

@@ -30,7 +30,7 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId "com.jmstudios.redmoon"
+        applicationId "com.jmstudios.redmoon.forkbyfox"
         minSdk 21
         targetSdk 32
         versionCode 39
