@@ -73,7 +73,7 @@ open class TimePreference(
     constructor(
         context: Context,
         attrs: AttributeSet
-    ) : this(context, attrs, R.attr.dialogPreferenceStyle)
+    ) : this(context, attrs, androidx.preference.R.attr.dialogPreferenceStyle)
 
     private var timeWasSet: Boolean = false
     var time: Time = Time()
