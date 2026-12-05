@@ -50,16 +50,16 @@ jobs:
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
-      - name: Build debug APK
-        run: ./gradlew assembleDebug --no-daemon
+      - name: Build release APK
+        run: ./gradlew assembleRelease --no-daemon
 
       - name: Collect artifact
         id: artifact
         run: |
           set -euo pipefail
-          APK="app/build/outputs/apk/debug/app-debug.apk"
+          APK="app/build/outputs/apk/release/app-release.apk"
           test -f "$APK"
-          NAME="redmoon-4.0.0-39.apk"
+          NAME="redmoon-ci-latest.apk"
           cp "$APK" "$NAME"
           sha256sum "$NAME" > "$NAME.sha256"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
@@ -67,7 +67,7 @@ jobs:
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: redmoon-debug
+          name: redmoon-ci-latest
           path: |
             ${{ steps.artifact.outputs.name }}
             ${{ steps.artifact.outputs.name }}.sha256
@@ -88,11 +88,11 @@ jobs:
           fi
 
           NOTES=$(cat <<'EOF'
-          Red Moon debug build.
+          Red Moon CI build (rolling preview, not a versioned release).
 
           - Built from source with Gradle 8.7 / AGP 8.6.1 / JDK 17
-          - Debug variant, package `com.jmstudios.redmoon.debug`
-            (installs alongside any release build you may have)
+          - Release variant, package `com.jmstudios.redmoon.forkbyfox`
+          - Signed with the repo-committed fork keystore (stable signature)
           - Verify with the accompanying .sha256 file
           EOF
           )

@@ -1,4 +1,6 @@
-keystore.properties
+# 提交 fork 签名材料供 CI 使用（仅供识别 fork 身份，无安全价值）
+!keystore.properties
+!keystore/fork.jks
 app/keystore.ks
 app/keystore.jks
 app/release
