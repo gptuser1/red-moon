@@ -24,7 +24,9 @@
  */
 package com.jmstudios.redmoon.fragment
 
+import android.content.Intent
 import android.os.Bundle
+import android.provider.Settings
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.TwoStatePreference
 import androidx.preference.PreferenceFragmentCompat
@@ -34,6 +36,7 @@ import com.jmstudios.redmoon.Config
 import com.jmstudios.redmoon.EventBus
 import com.jmstudios.redmoon.helper.Logger
 import com.jmstudios.redmoon.helper.Permission
+import com.jmstudios.redmoon.isAccessibilityServiceOn
 import com.jmstudios.redmoon.pref
 import com.jmstudios.redmoon.preference.SeekBarPreference
 import com.jmstudios.redmoon.Profile
@@ -59,6 +62,9 @@ class FilterFragment : PreferenceFragmentCompat() {
     private val lowerBrightnessPref: TwoStatePreference
         get() = pref(R.string.pref_key_lower_brightness) as TwoStatePreference
 
+    private val accessibilityPref: TwoStatePreference
+        get() = pref(R.string.pref_key_accessibility_shortcut) as TwoStatePreference
+
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         setPreferencesFromResource(R.xml.filter_preferences, rootKey)
 
@@ -71,6 +77,19 @@ class FilterFragment : PreferenceFragmentCompat() {
                     val checked = newValue as Boolean
                     if (checked) Permission.WriteSettings.request(requireActivity()) else true
                 }
+
+        // 勾选框只反映系统里的真实状态；点它跳系统设置，不允许就地切换
+        accessibilityPref.onPreferenceChangeListener =
+                Preference.OnPreferenceChangeListener { _, _ ->
+                    startActivity(Intent(Settings.ACTION_ACCESSIBILITY_SETTINGS))
+                    false
+                }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        // 从系统设置返回时立刻刷新勾选状态
+        accessibilityPref.isChecked = isAccessibilityServiceOn(context)
     }
 
     override fun onViewCreated(view: android.view.View, savedInstanceState: Bundle?) {

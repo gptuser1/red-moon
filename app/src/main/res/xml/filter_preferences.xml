@@ -54,5 +54,13 @@
         android:defaultValue="false"
         app:iconSpaceReserved="false"
         />
+
+    <CheckBoxPreference
+        android:key="@string/pref_key_accessibility_shortcut"
+        android:title="@string/pref_title_enable_accessibility"
+        android:defaultValue="false"
+        android:persistent="false"
+        app:iconSpaceReserved="false"
+        />
   </PreferenceCategory>
 </PreferenceScreen>

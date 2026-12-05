@@ -15,6 +15,7 @@
     <string name="pref_title_intensity">不透明度</string>
     <string name="pref_title_color_temp">颜色</string>
     <string name="pref_title_lower_brightness">降低系统亮度</string>
+    <string name="pref_title_enable_accessibility">开启无障碍服务</string>
     <string name="dialog_title_remove_filter">确定要删除此滤镜？</string>
     <string name="pref_title_project_page">浏览官方网站</string>
     <string name="help_snackbar_text">点击按钮以启用红月</string>
