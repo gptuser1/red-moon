@@ -1,4 +1,4 @@
-name: Build
+name: foxbuild
 
 # 触发策略（自用版）：
 #   1. 手动 workflow_dispatch
@@ -23,7 +23,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: build-${{ github.ref }}
+  group: foxbuild-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -34,6 +34,26 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+
+      - name: Derive version
+        env:
+          RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          set -euo pipefail
+          RUN_NUMBER="${RUN_NUMBER:-1}"
+          VERSION_CODE=$(( 0x000000ff + RUN_NUMBER ))
+          DESC="$(git describe --tags --always --long --abbrev=8 2>/dev/null || echo "nogit")"
+          VERSION_NAME="${DESC}-ci.${RUN_NUMBER}"
+          echo "VERSION_CODE=$VERSION_CODE"
+          echo "VERSION_NAME=$VERSION_NAME"
+          if [[ -n "${GITHUB_ENV:-}" ]]; then
+            {
+              echo "VERSION_CODE=$VERSION_CODE"
+              echo "VERSION_NAME=$VERSION_NAME"
+            } >> "$GITHUB_ENV"
+          fi
 
       - name: Set up JDK 17
         uses: actions/setup-java@v5
@@ -51,23 +71,33 @@ jobs:
           "$SDKMANAGER" "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build release APK
+        env:
+          VERSION_CODE: ${{ env.VERSION_CODE }}
+          VERSION_NAME: ${{ env.VERSION_NAME }}
         run: ./gradlew assembleRelease --no-daemon
 
       - name: Collect artifact
         id: artifact
+        env:
+          VERSION_NAME: ${{ env.VERSION_NAME }}
+          VERSION_CODE: ${{ env.VERSION_CODE }}
         run: |
           set -euo pipefail
           APK="app/build/outputs/apk/release/app-release.apk"
           test -f "$APK"
-          NAME="redmoon-ci-latest.apk"
+          NAME="redmoon-universal-ci-latest.apk"
           cp "$APK" "$NAME"
           sha256sum "$NAME" > "$NAME.sha256"
-          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+          {
+            echo "name=$NAME"
+            echo "version=$VERSION_NAME"
+            echo "code=$VERSION_CODE"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
-          name: redmoon-ci-latest
+          name: redmoon-universal-ci-latest
           path: |
             ${{ steps.artifact.outputs.name }}
             ${{ steps.artifact.outputs.name }}.sha256
@@ -77,6 +107,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           INPUT_TAG: ${{ inputs.tag }}
           NAME: ${{ steps.artifact.outputs.name }}
+          VERSION: ${{ steps.artifact.outputs.version }}
+          CODE: ${{ steps.artifact.outputs.code }}
         run: |
           set -euo pipefail
           if [ -n "$INPUT_TAG" ]; then
@@ -93,6 +125,7 @@ jobs:
           - Built from source with Gradle 8.7 / AGP 8.6.1 / JDK 17
           - Release variant, package `com.jmstudios.redmoon.forkbyfox`
           - Signed with the repo-committed fork keystore (stable signature)
+          - Version: ${VERSION} (versionCode ${CODE})
           - Verify with the accompanying .sha256 file
           EOF
           )
